@@ -1,0 +1,11 @@
+/data/
+*.db
+*.db-shm
+*.db-wal
+/weiliao
+/weiliao-linux-amd64
+*.tar.gz
+.env
+*.env
+.DS_Store
+/blog-tutorial.md

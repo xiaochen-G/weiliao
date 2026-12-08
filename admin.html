@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>微聊管理后台</title>
+<link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+<div id="loginView" class="login-wrap" style="display:none">
+  <div class="login-card">
+    <div class="logo">💬</div>
+    <h2>微聊管理后台</h2>
+    <p class="sub">输入站长密码进入（与 /api/admin/delete 同一个密码）</p>
+    <input id="adminPass" type="password" placeholder="站长密码" autocomplete="current-password">
+    <button id="adminLoginBtn" class="btn-primary">进入后台</button>
+    <div class="hint" id="adminLoginHint"></div>
+  </div>
+</div>
+<div id="adminView" style="display:none">
+  <header class="topbar">
+    <span class="topbar-title">微聊管理后台</span>
+    <button id="adminLogoutBtn" class="btn-ghost" type="button">退出登录</button>
+  </header>
+  <main class="page">
+    <div class="stats" id="statsRow"></div>
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="users">用户管理</button>
+      <button type="button" class="tab" data-tab="messages">聊天记录</button>
+      <button type="button" class="tab" data-tab="rooms">群聊列表</button>
+    </nav>
+    <section id="tabUsers" class="tab-pane">
+      <div class="toolbar">
+        <input id="userSearch" type="text" placeholder="搜用户名或昵称" autocomplete="off">
+        <button id="userSearchBtn" class="btn-primary" type="button">搜索</button>
+      </div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>ID</th><th>用户名</th><th>昵称</th><th>UID</th><th>注册时间</th><th>所在群</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody id="userTableBody"></tbody>
+      </table></div>
+      <div class="pager">
+        <button id="userPrevBtn" class="btn-ghost" type="button">上一页</button>
+        <span id="userPageInfo"></span>
+        <button id="userNextBtn" class="btn-ghost" type="button">下一页</button>
+      </div>
+    </section>
+    <section id="tabMessages" class="tab-pane" style="display:none">
+      <div class="toolbar">
+        <select id="msgRoomSelect"><option value="0">全部房间</option></select>
+        <input id="msgSearch" type="text" placeholder="搜消息内容" autocomplete="off">
+        <button id="msgSearchBtn" class="btn-primary" type="button">搜索</button>
+      </div>
+      <div id="msgList" class="msg-list"></div>
+      <div class="pager"><button id="msgMoreBtn" class="btn-ghost" type="button">加载更多</button></div>
+    </section>
+    <section id="tabRooms" class="tab-pane" style="display:none">
+      <div class="table-wrap"><table>
+        <thead><tr><th>ID</th><th>房名</th><th>类型</th><th>群主 ID</th><th>成员数</th><th>消息数</th><th>创建时间</th></tr></thead>
+        <tbody id="roomTableBody"></tbody>
+      </table></div>
+    </section>
+    <div class="hint" id="adminHint"></div>
+  </main>
+</div>
+<script src="/static/admin.js"></script>
+</body>
+</html>

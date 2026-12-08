@@ -1,0 +1,15 @@
+[Unit]
+Description=Weiliao chatroom
+After=network.target
+
+[Service]
+User=weiliao
+Group=weiliao
+WorkingDirectory=/opt/weiliao
+EnvironmentFile=/etc/weiliao.env
+ExecStart=/opt/weiliao/weiliao
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
