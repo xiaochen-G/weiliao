@@ -111,6 +111,9 @@ import (
 //go:embed index.html
 var indexHTML []byte
 
+//go:embed home.html
+var homeHTML []byte // 简洁版首页（/ 显示，点进入聊天室到 /app）
+
 //go:embed admin.html
 var adminHTML []byte // 站长后台页面（/admin；CSS/JS 内嵌在二进制中）
 
@@ -7666,13 +7669,16 @@ func main() {
 		w.Write(adminHTML)
 	})
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		// 邀请链接是前端路由：/join/<邀请码> 同样返回聊天室页面（前端据此弹出加入确认）。
-		if r.URL.Path != "/" && !strings.HasPrefix(r.URL.Path, "/join/") {
-			http.NotFound(w, r)
-			return
-		}
+		// / 显示简洁版首页；/app 与邀请链接 /join/<邀请码> 返回聊天室页面。
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		w.Write(indexHTML)
+		switch {
+		case r.URL.Path == "/":
+			w.Write(homeHTML)
+		case r.URL.Path == "/app" || strings.HasPrefix(r.URL.Path, "/join/"):
+			w.Write(indexHTML)
+		default:
+			http.NotFound(w, r)
+		}
 	})
 	mux.HandleFunc("/ws", serveWS(h, st, rl, dataDir))
 	mux.HandleFunc("/api/health", func(w http.ResponseWriter, r *http.Request) {
